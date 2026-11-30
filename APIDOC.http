@@ -1,0 +1,89 @@
+#create Super User
+###
+POST http://127.0.0.1:8000/user/
+Content-Type: application/json
+
+{
+    "username":"admin1",
+    "email":"admin1@gmail.com",
+    "password":"pwd@123",
+    "phone":"98127634",
+    "is_superuser":"True"
+}
+
+# ===============================
+
+#create Normal User
+###
+POST http://127.0.0.1:8000/user/
+Content-Type: application/json
+
+{
+    "username":"user2",
+    "email":"user2@gmail.com",
+    "password":"pwd@123",
+    "phone":"78127634",
+    "is_superuser":"false"
+}
+
+# "is_superuser":"false" is needed without it error
+
+# ==================================
+# token
+###
+POST http://127.0.0.1:8000/token/
+Content-Type: application/json
+
+{
+    "username":"user1",
+    "password":"pwd@123"
+}
+
+# ===============================
+# List products
+###
+GET http://127.0.0.1:8000/product/
+Authorization: Token 1257227346a610bdd382656c70795b7b4cd76068
+
+# ===============================
+# Create product
+###
+POST http://127.0.0.1:8000/product/
+Authorization: Token 1257227346a610bdd382656c70795b7b4cd76068
+Content-Type: application/json
+
+{
+    "product_name": "Sample product",
+    "product_code": "SAMPLE-001",
+    "category": "electronics",
+    "price": 100,
+    "stock_quantity": 10
+}
+
+# ===============================
+# Retrieve product
+###
+GET http://127.0.0.1:8000/product/1/
+Authorization: Token 1257227346a610bdd382656c70795b7b4cd76068
+
+# ===============================
+# Update product
+###
+PUT http://127.0.0.1:8000/product/1/
+Authorization: Token 1257227346a610bdd382656c70795b7b4cd76068
+Content-Type: application/json
+
+{
+    "product_name": "sample product(u)",
+    "product_code": "SAMPLE-001",
+    "category": "electronics",
+    "price": 125,
+    "stock_quantity": 8,
+    "image": null
+}
+
+# ===============================
+# Delete product
+###
+DELETE http://127.0.0.1:8000/product/1/
+Authorization: Token 1257227346a610bdd382656c70795b7b4cd76068
