@@ -13,7 +13,7 @@ from rest_framework import authentication,permissions
 
 class ProductListCreateView(APIView):
     authentication_classes=[authentication.TokenAuthentication]
-    permission_classes=[permissions.IsAuthenticated]
+    permission_classes=[permissions.IsAdminUser]
 
     def get(self,request):
         qs=Product.objects.all()
@@ -32,17 +32,17 @@ class ProductListCreateView(APIView):
 
 class ProductRetrieveUpdateDeleteView(APIView):
     authentication_classes=[authentication.TokenAuthentication]
-    permission_classes=[permissions.IsAuthenticated]
+    permission_classes=[permissions.IsAdminUser]
 
     def get(self,request,pk=None):
         qs=get_object_or_404(Product,id=pk)
-        self.check_object_permissions(request,qs)
+        
         serializer_instance=ProductSerializer(qs)
         return Response(serializer_instance.data)
 
     def put(self,request,pk=None):
         qs=get_object_or_404(Product,id=pk)
-        self.check_object_permissions(request,qs)
+        
         form_data=request.data
         serializer_instance=ProductSerializer(data=form_data,instance=qs)
         if serializer_instance.is_valid():
@@ -52,8 +52,8 @@ class ProductRetrieveUpdateDeleteView(APIView):
             return Response(serializer_instance.errors)
 
     def delete(self,request,pk=None):
+        
         qs=get_object_or_404(Product,id=pk)
-        self.check_object_permissions(request,qs)
         qs.delete()
         return Response({"message":"deleted"})
 
